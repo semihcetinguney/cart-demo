@@ -15,7 +15,7 @@ public class Cart
     /// <summary>Price of one cart line, with the discount applied.</summary>
     public decimal LineTotal(CartItem item) => ApplyDiscount(item.UnitPrice * item.Quantity);
 
-    public decimal Total() => ApplyDiscount(_items.Sum(LineTotal));
+    public decimal Total() => _items.Sum(LineTotal);
 
     private decimal ApplyDiscount(decimal amount) => amount * (100 - DiscountPercent) / 100;
 }
