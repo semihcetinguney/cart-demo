@@ -17,5 +17,8 @@ public class Cart
 
     public decimal Total() => _items.Sum(LineTotal);
 
+    /// <summary>Shipping costs 4.95. Orders of 50 or more ship for free.</summary>
+    public decimal ShippingCost() => Total() > 50m ? 0m : 4.95m;
+
     private decimal ApplyDiscount(decimal amount) => amount * (100 - DiscountPercent) / 100;
 }

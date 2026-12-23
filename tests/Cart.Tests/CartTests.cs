@@ -19,4 +19,22 @@ public class CartTests
 
         Assert.Equal(15m, cart.Total());
     }
+
+    [Fact]
+    public void Small_order_pays_shipping()
+    {
+        var cart = new Cart();
+        cart.Add("Notebook", 5m);
+
+        Assert.Equal(4.95m, cart.ShippingCost());
+    }
+
+    [Fact]
+    public void Large_order_ships_for_free()
+    {
+        var cart = new Cart();
+        cart.Add("Backpack", 80m);
+
+        Assert.Equal(0m, cart.ShippingCost());
+    }
 }
